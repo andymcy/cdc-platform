@@ -1,0 +1,19 @@
+USE app_db;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE USER 'debezium'@'%' IDENTIFIED BY 'debezium_pass';
+
+GRANT SELECT, RELOAD, SHOW DATABASES,
+REPLICATION SLAVE, REPLICATION CLIENT
+ON *.* TO 'debezium'@'%';
